@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AudiVo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HOME SCREEN -->
+  <div id="home" class="screen active">
+    <div class="logo-area" style="width:100%;max-width:800px;position:relative;">
+      <svg viewBox="0 0 800 120" style="width:100%;height:120px;" xmlns="http://www.w3.org/2000/svg">
+        <!-- left heartbeat line -->
+        <polyline points="0,60 80,60 100,30 115,90 130,10 145,80 160,55 200,55 220,60 300,60"
+          fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- right heartbeat line -->
+        <polyline points="500,60 580,60 600,30 615,90 630,10 645,80 660,55 700,55 720,60 800,60"
+          fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Mic icon centered -->
+        <g transform="translate(340,5)">
+          <line x1="28" y1="20" x2="28" y2="38" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="38" y1="14" x2="38" y2="44" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="48" y1="10" x2="48" y2="48" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="58" y1="14" x2="58" y2="44" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="68" y1="18" x2="68" y2="40" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="78" y1="20" x2="78" y2="38" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="14" cy="28" r="2.5" fill="#333"/>
+          <circle cx="20" cy="28" r="2.5" fill="#333"/>
+          <circle cx="88" cy="28" r="2.5" fill="#333"/>
+          <circle cx="94" cy="28" r="2.5" fill="#333"/>
+          <rect x="38" y="2" width="30" height="50" rx="15" fill="none" stroke="#222" stroke-width="2.5"/>
+          <line x1="38" y1="20" x2="68" y2="20" stroke="#333" stroke-width="1.5"/>
+          <line x1="38" y1="28" x2="68" y2="28" stroke="#333" stroke-width="1.5"/>
+          <line x1="38" y1="36" x2="68" y2="36" stroke="#333" stroke-width="1.5"/>
+          <line x1="53" y1="52" x2="53" y2="65" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="42" y1="65" x2="64" y2="65" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <!-- AudiVo text overlaid -->
+      <div style="position:absolute;top:30px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;">
+        <div class="logo-glow"></div>
+        <span class="logo-audi">Audi</span><span class="logo-vo">Vo</span>
+      </div>
+    </div>
+
+    <div class="tagline">" WHERE TEXT SPEAKS AND VOICE WRITES "</div>
+
+    <div class="home-buttons">
+      <button class="home-btn" onclick="showScreen('tts')">Text to Speech</button>
+      <button class="home-btn" onclick="showScreen('stt')">Speech to Text</button>
+    </div>
+  </div>
+
+  <!-- TEXT TO SPEECH SCREEN -->
+  <div id="tts" class="screen" style="max-width:900px;">
+    <div class="inner-screen">
+      <div class="screen-title">Text to Speech</div>
+
+      <div class="field-label" style="margin-top:30px;">
+        <div class="radio-dot"></div>
+        INPUT TEXT
+      </div>
+      <textarea class="pink-input" id="tts-input" placeholder="Enter text in English..." rows="2"></textarea>
+
+      <div style="margin-top:18px;">
+        <select class="lang-select" id="tts-lang">
+          <option value="">ENGLISH (US)</option>
+          <option value="ko-KR">KOREAN</option>
+          <option value="zh-CN">MANDARIN</option>
+          <option value="ja-JP">JAPANESE</option>
+          <option value="tl-PH">TAGALOG</option>
+        </select>
+      </div>
+
+      <div class="field-label">
+        <div class="radio-dot"></div>
+        OUTPUT LANGUAGE
+      </div>
+      <div class="waveform-box" id="tts-wave">
+        <div class="wave-bars" id="tts-bars"></div>
+      </div>
+
+      <div class="status-msg" id="tts-status"></div>
+
+      <div class="bottom-buttons">
+        <button class="action-btn" onclick="showScreen('home')">Back</button>
+        <button class="action-btn" onclick="runTTS()">Run</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPEECH TO TEXT SCREEN -->
+  <div id="stt" class="screen" style="max-width:900px;">
+    <div class="inner-screen">
+      <div class="screen-title">Speech to Text</div>
+
+      <div style="margin-top:30px;">
+        <select class="lang-select" id="stt-lang">
+          <option value="en-US">ENGLISH (US)</option>
+          <option value="ko-KR">KOREAN</option>
+          <option value="zh-CN">MANDARIN</option>
+          <option value="ja-JP">JAPANESE</option>
+          <option value="tl-PH">TAGALOG</option>
+        </select>
+      </div>
+
+      <div class="field-label">
+        <div class="radio-dot"></div>
+        INPUT SPEECH
+      </div>
+      <div class="waveform-box">
+        <div class="wave-bars" id="stt-bars"></div>
+      </div>
+
+      <div class="field-label">
+        <div class="radio-dot"></div>
+        OUTPUT TEXT
+      </div>
+      <textarea class="pink-input" id="stt-output" placeholder="Translated text will appear here..." rows="2" readonly></textarea>
+
+      <div class="status-msg" id="stt-status"></div>
+
+      <div class="bottom-buttons">
+        <button class="action-btn" onclick="showScreen('home')">Back</button>
+        <button class="action-btn" onclick="runSTT()">Run</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
